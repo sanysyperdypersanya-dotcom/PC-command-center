@@ -16,6 +16,13 @@
 
 Більше знімків: [Накопичувачі](docs/screenshots/storage.jpg), [Dashboard англійською, тема Violet](docs/screenshots/dashboard-en.jpg), [Settings англійською](docs/screenshots/settings-en.jpg).
 
+## Завантаження
+
+Готові збірки опубліковані на сторінці **[Releases](https://github.com/sanysyperdypersanya-dotcom/PC-command-center/releases/latest)**:
+
+- `PC-Command-Center-1.0.0-portable-win64.zip` — портативна версія: розпакуйте архів і запустіть `PC Command Center.exe`.
+- `PC-Command-Center-1.0.0-x64-setup.exe` — інсталятор NSIS для поточного користувача (створює ярлики та встановлює застосунок).
+
 ---
 
 ## Можливості
