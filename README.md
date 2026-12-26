@@ -42,9 +42,6 @@ Ready-to-run builds are published on the **[Releases](https://github.com/sanysyp
 
 ## Screenshots
 
-| Hardware | Processes |
-| --- | --- |
-| ![Hardware](docs/screenshots/hardware.jpg) | ![Processes](docs/screenshots/processes.jpg) |
 
 | Cleaner | Windows Tools |
 | --- | --- |
