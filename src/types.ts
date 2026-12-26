@@ -47,6 +47,21 @@ export interface DiskStats {
   kind: string;
 }
 
+export interface PhysicalDisk {
+  deviceId: string;
+  model: string;
+  manufacturer: string;
+  serialNumber: string;
+  firmwareVersion: string;
+  mediaType: string;
+  busType: string;
+  health: "healthy" | "warning" | "unhealthy" | "unknown" | string;
+  operationalStatus: string[];
+  sizeBytes: number;
+  volumes: string[];
+  isSystem: boolean;
+}
+
 export interface NetworkInterface {
   name: string;
   receivedPerSec: number;
@@ -155,6 +170,7 @@ export interface SystemInfo {
   gpuError: string | null;
   disks: DiskStats[];
   network: NetworkStats;
+  physicalDisks: PhysicalDisk[];
   memoryModules: MemoryModule[];
   motherboard: BoardInfo | null;
   bios: BiosInfo | null;

@@ -22,6 +22,7 @@ import {
 import { api, toAppError } from "../lib/api";
 import { useApp } from "../lib/app-context";
 import { useI18n } from "../lib/i18n";
+import type { TranslationKey } from "../lib/i18n";
 import { useToast } from "../components/Toast";
 import { getTheme } from "../lib/themes";
 import {
@@ -32,7 +33,7 @@ import {
   formatRate,
   formatUptime,
 } from "../lib/format";
-import type { GpuStats, SystemInfo } from "../types";
+import type { GpuStats, PhysicalDisk, SystemInfo } from "../types";
 import {
   Badge,
   Button,
@@ -42,8 +43,31 @@ import {
   SectionCard,
   Skeleton,
   cn,
+  type BadgeTone,
 } from "../components/ui";
 import { GaugeRing, MetricBar } from "../components/Gauge";
+
+const DISK_HEALTH: Record<string, { tone: BadgeTone; key: TranslationKey }> = {
+  healthy: { tone: "good", key: "hw.diskHealth.healthy" },
+  warning: { tone: "warn", key: "hw.diskHealth.warning" },
+  unhealthy: { tone: "bad", key: "hw.diskHealth.unhealthy" },
+  unknown: { tone: "neutral", key: "hw.diskHealth.unknown" },
+};
+
+function driveLetterForMount(mountPoint: string): string | null {
+  const match = /^([A-Za-z]):[\\/]?/.exec(mountPoint.trim());
+  return match ? `${match[1].toUpperCase()}:` : null;
+}
+
+/** Finds the physical drive that hosts the volume mounted at `mountPoint`. */
+function physicalDiskForMount(
+  physicalDisks: PhysicalDisk[] | undefined,
+  mountPoint: string,
+): PhysicalDisk | undefined {
+  const letter = driveLetterForMount(mountPoint);
+  if (!letter) return undefined;
+  return (physicalDisks ?? []).find((disk) => disk.volumes.includes(letter));
+}
 
 function Fact({
   label,
@@ -279,6 +303,25 @@ export default function Hardware() {
         (module) =>
           `  ${module.slot}: ${formatBytes(module.capacityBytes)} ${module.memoryType} ${module.configuredSpeedMhz || module.speedMhz} MHz ${module.manufacturer} ${module.partNumber}`,
       ),
+      "",
+      ...info.disks.map((disk) => {
+        const hardware = physicalDiskForMount(info.physicalDisks, disk.mountPoint);
+        const usage = `${formatBytes(disk.usedBytes)} / ${formatBytes(disk.totalBytes)} used (${disk.usagePercent.toFixed(0)}%)`;
+        if (!hardware) {
+          return `Disk ${disk.mountPoint} (${disk.name}): ${usage} · ${disk.fileSystem} · ${disk.kind}`;
+        }
+        const details = [
+          hardware.model,
+          hardware.manufacturer ? `manufacturer ${hardware.manufacturer}` : null,
+          hardware.mediaType !== "Unspecified" ? hardware.mediaType : null,
+          hardware.busType !== "Unknown" ? hardware.busType : null,
+          `health ${hardware.health}`,
+          hardware.operationalStatus.length > 0 ? hardware.operationalStatus.join("/") : null,
+          hardware.firmwareVersion ? `firmware ${hardware.firmwareVersion}` : null,
+          hardware.serialNumber ? `S/N ${hardware.serialNumber}` : null,
+        ].filter(Boolean);
+        return `Disk ${disk.mountPoint} (${disk.name}): ${usage} · ${disk.fileSystem} · ${details.join(" · ")}`;
+      }),
       "",
       ...(info.gpus.length > 0
         ? info.gpus.map(
@@ -649,7 +692,7 @@ export default function Hardware() {
         <SectionCard
           icon={<HardDrive size={17} />}
           title={t("dash.disks")}
-          subtitle={t("dash.disksSubtitle")}
+          subtitle={t("hw.disksSubtitle")}
           className="animate-fade-up stagger-7"
           bodyClassName="px-5 pb-4 pt-2"
         >
@@ -657,37 +700,118 @@ export default function Hardware() {
             <p className="py-6 text-center text-sm text-muted">{t("dash.noDisks")}</p>
           ) : (
             <div className="space-y-1">
-              {info.disks.map((disk) => (
-                <div key={disk.mountPoint} className="rounded-xl px-2 py-2.5 row-hover">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex min-w-0 items-center gap-3">
-                      <div className="icon-tile h-9 w-9 font-mono text-xs font-semibold">
-                        {disk.mountPoint.replace(/[\\/]+$/, "")}
+              {info.disks.map((disk) => {
+                const hardware = physicalDiskForMount(info.physicalDisks, disk.mountPoint);
+                const health = hardware ? (DISK_HEALTH[hardware.health] ?? DISK_HEALTH.unknown) : null;
+                const mediaType =
+                  hardware && hardware.mediaType !== "Unspecified"
+                    ? hardware.mediaType
+                    : disk.kind;
+                const metaParts = [
+                  disk.fileSystem,
+                  mediaType,
+                  hardware && hardware.busType !== "Unknown" ? hardware.busType : null,
+                ].filter(Boolean);
+                const healthTitle =
+                  hardware && health
+                    ? `${t("hw.diskHealthTitle")}: ${t(health.key)}${
+                        hardware.operationalStatus.length > 0
+                          ? ` (${hardware.operationalStatus.join(", ")})`
+                          : ""
+                      }`
+                    : undefined;
+                return (
+                  <div key={disk.mountPoint} className="rounded-xl px-2 py-2.5 row-hover">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <div className="icon-tile h-9 w-9 font-mono text-xs font-semibold">
+                          {disk.mountPoint.replace(/[\\/]+$/, "")}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="flex min-w-0 items-center gap-1.5 text-[13px] font-medium text-ink">
+                            <span className="truncate">{disk.name}</span>
+                            {hardware?.isSystem && (
+                              <span className="shrink-0 rounded-md border border-accent/30 bg-accent/10 px-1.5 py-0.5 text-[10px] font-medium leading-none text-accent">
+                                {t("storage.diskSystem")}
+                              </span>
+                            )}
+                          </p>
+                          <p className="mt-0.5 truncate text-[11px] text-muted">
+                            {metaParts.join(" · ")}
+                          </p>
+                        </div>
                       </div>
-                      <div className="min-w-0">
-                        <p className="truncate text-[13px] font-medium text-ink">{disk.name}</p>
-                        <p className="text-[11px] text-muted">
-                          {disk.fileSystem} · {disk.kind}
+                      <div className="shrink-0 text-right">
+                        <div className="flex items-center justify-end gap-2">
+                          {hardware && health && (
+                            <span title={healthTitle}>
+                              <Badge
+                                tone={health.tone}
+                                icon={<span className="h-1.5 w-1.5 rounded-full bg-current" />}
+                              >
+                                {t(health.key)}
+                              </Badge>
+                            </span>
+                          )}
+                          <p className="font-mono text-sm font-semibold text-ink">
+                            {disk.usagePercent.toFixed(0)}%
+                          </p>
+                        </div>
+                        <p className="mt-1 text-[10px] text-faint">
+                          {t("dash.free", { value: formatBytes(disk.availableBytes) })}
                         </p>
                       </div>
                     </div>
-                    <div className="shrink-0 text-right">
-                      <p className="font-mono text-sm font-semibold text-ink">
-                        {disk.usagePercent.toFixed(0)}%
-                      </p>
-                      <p className="text-[10px] text-faint">
-                        {formatBytes(disk.availableBytes)} free
-                      </p>
-                    </div>
+                    <ProgressBar
+                      value={disk.usagePercent}
+                      size="sm"
+                      tone={disk.usagePercent >= 90 ? "bad" : disk.usagePercent >= 75 ? "warn" : "accent"}
+                      className="mt-2"
+                    />
+                    {hardware && (
+                      <div className="mt-3 grid grid-cols-[minmax(0,0.85fr)_minmax(0,1.55fr)_minmax(0,0.8fr)] gap-x-3 border-t border-line/40 pt-2.5">
+                        <div className="min-w-0">
+                          <p className="text-[10px] uppercase tracking-wider text-faint">
+                            {t("hw.manufacturer")}
+                          </p>
+                          <p
+                            className="mt-0.5 truncate text-[11px] font-medium text-ink"
+                            title={hardware.manufacturer || undefined}
+                          >
+                            {hardware.manufacturer || "—"}
+                          </p>
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-[10px] uppercase tracking-wider text-faint">
+                            {t("hw.diskModel")}
+                          </p>
+                          <p
+                            className="mt-0.5 truncate font-mono text-[11px] text-ink"
+                            title={
+                              hardware.serialNumber
+                                ? `${hardware.model} · ${t("hw.diskSerial")}: ${hardware.serialNumber}`
+                                : hardware.model
+                            }
+                          >
+                            {hardware.model || "—"}
+                          </p>
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-[10px] uppercase tracking-wider text-faint">
+                            {t("hw.diskFirmware")}
+                          </p>
+                          <p
+                            className="mt-0.5 truncate font-mono text-[11px] text-ink"
+                            title={hardware.firmwareVersion || undefined}
+                          >
+                            {hardware.firmwareVersion || "—"}
+                          </p>
+                        </div>
+                      </div>
+                    )}
                   </div>
-                  <ProgressBar
-                    value={disk.usagePercent}
-                    size="sm"
-                    tone={disk.usagePercent >= 90 ? "bad" : disk.usagePercent >= 75 ? "warn" : "accent"}
-                    className="mt-2"
-                  />
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </SectionCard>

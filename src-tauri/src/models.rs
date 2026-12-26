@@ -57,6 +57,32 @@ pub struct DiskStats {
     pub kind: String,
 }
 
+/// Physical storage device details assembled from the Windows Storage WMI
+/// provider (`MSFT_PhysicalDisk`, `MSFT_Disk`, `MSFT_Partition`).
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct PhysicalDisk {
+    /// Windows disk number as a string (`MSFT_PhysicalDisk.DeviceId`).
+    pub device_id: String,
+    pub model: String,
+    /// Manufacturer reported by WMI, or the brand identified from the model name.
+    pub manufacturer: String,
+    pub serial_number: String,
+    pub firmware_version: String,
+    /// `SSD`, `HDD`, `SCM` or `Unspecified`.
+    pub media_type: String,
+    /// `NVMe`, `SATA`, `USB`, `RAID`, ...
+    pub bus_type: String,
+    /// `healthy`, `warning`, `unhealthy` or `unknown`.
+    pub health: String,
+    /// Windows operational status names, e.g. `["OK"]`.
+    pub operational_status: Vec<String>,
+    pub size_bytes: u64,
+    /// Drive letters (`C:`) of the volumes hosted on this disk.
+    pub volumes: Vec<String>,
+    pub is_system: bool,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct NetworkInterface {
@@ -185,6 +211,7 @@ pub struct SystemInfo {
     pub gpu_error: Option<String>,
     pub disks: Vec<DiskStats>,
     pub network: NetworkStats,
+    pub physical_disks: Vec<PhysicalDisk>,
     pub memory_modules: Vec<MemoryModule>,
     pub motherboard: Option<BoardInfo>,
     pub bios: Option<BiosInfo>,
