@@ -3,6 +3,7 @@ mod error;
 mod models;
 mod monitor;
 mod processes;
+mod report;
 mod settings;
 mod startup;
 mod state;
@@ -318,6 +319,7 @@ pub fn run() {
             get_settings,
             update_settings,
             system_info::get_system_info,
+            report::export_report_pdf,
         ])
         .run(tauri::generate_context!())
         .expect("error while running PC Command Center");

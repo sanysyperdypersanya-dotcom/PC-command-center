@@ -46,6 +46,8 @@ tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
 thiserror = "2.0.24"
 chrono = "0.4.46"
 wmi = "0.18.4"
+printpdf = { version = "0.7.0", default-features = false, features = ["font_subsetting"] }
+rfd = { version = "0.15.4", default-features = false }
 
 [profile.release]
 panic = "abort"

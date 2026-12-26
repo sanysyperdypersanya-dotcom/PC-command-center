@@ -6,6 +6,7 @@ import {
   Copy,
   Cpu,
   Database,
+  FileDown,
   Gauge,
   Globe,
   HardDrive,
@@ -33,7 +34,13 @@ import {
   formatRate,
   formatUptime,
 } from "../lib/format";
-import type { GpuStats, PhysicalDisk, SystemInfo } from "../types";
+import {
+  buildReportDocument,
+  defaultReportFileName,
+  physicalDiskForMount,
+  reportToText,
+} from "../lib/report";
+import type { GpuStats, SystemInfo } from "../types";
 import {
   Badge,
   Button,
@@ -53,21 +60,6 @@ const DISK_HEALTH: Record<string, { tone: BadgeTone; key: TranslationKey }> = {
   unhealthy: { tone: "bad", key: "hw.diskHealth.unhealthy" },
   unknown: { tone: "neutral", key: "hw.diskHealth.unknown" },
 };
-
-function driveLetterForMount(mountPoint: string): string | null {
-  const match = /^([A-Za-z]):[\\/]?/.exec(mountPoint.trim());
-  return match ? `${match[1].toUpperCase()}:` : null;
-}
-
-/** Finds the physical drive that hosts the volume mounted at `mountPoint`. */
-function physicalDiskForMount(
-  physicalDisks: PhysicalDisk[] | undefined,
-  mountPoint: string,
-): PhysicalDisk | undefined {
-  const letter = driveLetterForMount(mountPoint);
-  if (!letter) return undefined;
-  return (physicalDisks ?? []).find((disk) => disk.volumes.includes(letter));
-}
 
 function Fact({
   label,
@@ -250,6 +242,7 @@ export default function Hardware() {
   const [info, setInfo] = useState<SystemInfo | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [exportingPdf, setExportingPdf] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(
@@ -280,69 +273,32 @@ export default function Hardware() {
 
   const copyReport = async () => {
     if (!info) return;
-    const lines = [
-      "PC Command Center — System Report",
-      `Date: ${new Date().toISOString()}`,
-      `App version: ${info.appVersion}`,
-      "",
-      `Hostname: ${info.hostname}`,
-      `User: ${info.userName}`,
-      `OS: ${info.osName} ${info.osVersion} (build ${info.osBuild}, ${info.osEdition})`,
-      `Kernel: ${info.kernelVersion} ${info.architecture}`,
-      `Uptime: ${formatUptime(info.uptimeSecs, "en")}`,
-      `Elevated: ${info.isElevated ? "yes" : "no"}`,
-      "",
-      `CPU: ${info.cpu.brand} (${info.cpu.vendor})`,
-      `Cores: ${info.cpu.physicalCores} physical / ${info.cpu.logicalCores} logical`,
-      `Frequency: base ${info.cpu.baseFrequencyMhz} MHz, current ${info.cpu.currentFrequencyMhz} MHz`,
-      `CPU temperature: ${info.cpu.temperatureC !== null ? `${info.cpu.temperatureC}°C` : "n/a"}`,
-      "",
-      `Memory: ${formatBytes(info.memory.usedBytes)} / ${formatBytes(info.memory.totalBytes)} used`,
-      `Page file: ${formatBytes(info.memory.swapUsedBytes)} / ${formatBytes(info.memory.swapTotalBytes)}`,
-      ...info.memoryModules.map(
-        (module) =>
-          `  ${module.slot}: ${formatBytes(module.capacityBytes)} ${module.memoryType} ${module.configuredSpeedMhz || module.speedMhz} MHz ${module.manufacturer} ${module.partNumber}`,
-      ),
-      "",
-      ...info.disks.map((disk) => {
-        const hardware = physicalDiskForMount(info.physicalDisks, disk.mountPoint);
-        const usage = `${formatBytes(disk.usedBytes)} / ${formatBytes(disk.totalBytes)} used (${disk.usagePercent.toFixed(0)}%)`;
-        if (!hardware) {
-          return `Disk ${disk.mountPoint} (${disk.name}): ${usage} · ${disk.fileSystem} · ${disk.kind}`;
-        }
-        const details = [
-          hardware.model,
-          hardware.manufacturer ? `manufacturer ${hardware.manufacturer}` : null,
-          hardware.mediaType !== "Unspecified" ? hardware.mediaType : null,
-          hardware.busType !== "Unknown" ? hardware.busType : null,
-          `health ${hardware.health}`,
-          hardware.operationalStatus.length > 0 ? hardware.operationalStatus.join("/") : null,
-          hardware.firmwareVersion ? `firmware ${hardware.firmwareVersion}` : null,
-          hardware.serialNumber ? `S/N ${hardware.serialNumber}` : null,
-        ].filter(Boolean);
-        return `Disk ${disk.mountPoint} (${disk.name}): ${usage} · ${disk.fileSystem} · ${details.join(" · ")}`;
-      }),
-      "",
-      ...(info.gpus.length > 0
-        ? info.gpus.map(
-            (gpu) =>
-              `GPU ${gpu.index}: ${gpu.name} | temp ${gpu.temperatureC ?? "n/a"}°C | util ${gpu.utilizationPercent ?? "n/a"}% | VRAM ${formatBytes(gpu.vramUsedBytes)}/${formatBytes(gpu.vramTotalBytes)} | power ${gpu.powerWatts ?? "n/a"} W | driver ${gpu.driverVersion ?? "n/a"}`,
-          )
-        : [`GPU: ${info.gpuError ?? "not available"}`]),
-      "",
-      ...(info.motherboard
-        ? [`Motherboard: ${info.motherboard.manufacturer} ${info.motherboard.product} ${info.motherboard.version}`]
-        : []),
-      ...(info.bios
-        ? [`BIOS: ${info.bios.vendor} ${info.bios.version} (${info.bios.releaseDate})`]
-        : []),
-    ];
-
     try {
-      await navigator.clipboard.writeText(lines.join("\n"));
+      const report = buildReportDocument(info, snapshot);
+      await navigator.clipboard.writeText(reportToText(report));
       toast.success(t("hw.reportCopied"));
     } catch {
       toast.error(t("hw.copyFailed"));
+    }
+  };
+
+  const saveReportPdf = async () => {
+    if (!info || exportingPdf) return;
+    setExportingPdf(true);
+    try {
+      const report = buildReportDocument(info, snapshot);
+      const savedPath = await api.exportReportPdf(
+        report,
+        t("hw.pdfDialogTitle"),
+        defaultReportFileName(),
+      );
+      if (savedPath) {
+        toast.success(t("hw.pdfSaved", { path: savedPath }));
+      }
+    } catch (err) {
+      toast.error(`${t("hw.pdfFailed")}: ${toAppError(err).message}`);
+    } finally {
+      setExportingPdf(false);
     }
   };
 
@@ -355,8 +311,17 @@ export default function Hardware() {
         <>
           <Button
             variant="secondary"
+            icon={<FileDown size={15} />}
+            onClick={() => void saveReportPdf()}
+            loading={exportingPdf}
+            disabled={!info || exportingPdf}
+          >
+            {t("hw.savePdf")}
+          </Button>
+          <Button
+            variant="secondary"
             icon={<Copy size={15} />}
-            onClick={copyReport}
+            onClick={() => void copyReport()}
             disabled={!info}
           >
             {t("hw.copyReport")}

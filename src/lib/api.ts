@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import type { ReportDocument } from "./report";
 import type {
   AppError,
   CleanResult,
@@ -72,6 +73,8 @@ export const api = {
   launchTool: (id: string) => call<void>("launch_tool", { id }),
   getSettings: () => call<Settings>("get_settings"),
   updateSettings: (settings: Settings) => call<Settings>("update_settings", { settings }),
+  exportReportPdf: (document: ReportDocument, dialogTitle: string, defaultFileName: string) =>
+    call<string | null>("export_report_pdf", { document, dialogTitle, defaultFileName }),
 };
 
 export async function onScanProgress(handler: (progress: ScanProgress) => void): Promise<UnlistenFn> {
