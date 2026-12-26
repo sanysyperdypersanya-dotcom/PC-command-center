@@ -1,0 +1,55 @@
+[package]
+name = "pc-command-center"
+version = "1.0.0"
+description = "PC Command Center — Windows 11 control center from OS to kernel"
+authors = ["PC Command Center"]
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "pc_command_center_lib"
+# Desktop-only app: an rlib is enough. The cdylib target required for mobile
+# builds produces a DLL whose export table overflows the GNU ld ordinal limit.
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8.1", features = [] }
+
+[dependencies]
+tauri = { version = "2.13.1", features = ["tray-icon"] }
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+sysinfo = "0.40.5"
+nvml-wrapper = "0.13.0"
+windows = { version = "0.101.0", features = [
+  "Win32_Foundation",
+  "Win32_System_Threading",
+  "Win32_System_SystemInformation",
+  "Win32_System_Registry",
+  "Win32_System_LibraryLoader",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_UI_Shell",
+  "Win32_Graphics_Dwm",
+  "Win32_Security",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_System_ProcessStatus",
+  "Win32_System_IO",
+] }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+winreg = "0.56.0"
+walkdir = "3.1.1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+thiserror = "2.0.24"
+chrono = "0.4.46"
+wmi = "0.18.4"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
