@@ -226,13 +226,8 @@ export default function Cleaner() {
 
       {/* Stats */}
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="card relative overflow-hidden px-4 py-4 animate-fade-up stagger-1">
-          <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-accent/10 blur-2xl" />
-          <div className="flex items-center gap-3.5">
-            <div className="icon-tile h-11 w-11">
-              <Sparkles size={19} />
-            </div>
-            <div className="min-w-0">
+        <div className="card relative overflow-hidden px-4 py-4">          <div className="flex items-center gap-3.5">
+                        <div className="min-w-0">
               <p className="text-[11px] font-medium text-muted">{t("cleaner.reclaimable")}</p>
               <p className="mt-0.5 truncate font-mono text-xl font-semibold leading-tight text-ink">
                 {scan ? formatBytes(scan.totalBytes) : scanning ? "…" : "—"}
@@ -240,13 +235,8 @@ export default function Cleaner() {
             </div>
           </div>
         </div>
-        <div className="card relative overflow-hidden px-4 py-4 animate-fade-up stagger-2">
-          <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-accent2/10 blur-2xl" />
-          <div className="flex items-center gap-3.5">
-            <div className="icon-tile h-11 w-11 text-accent2">
-              <FileText size={19} />
-            </div>
-            <div className="min-w-0">
+        <div className="card relative overflow-hidden px-4 py-4">          <div className="flex items-center gap-3.5">
+                        <div className="min-w-0">
               <p className="text-[11px] font-medium text-muted">{t("cleaner.filesFound")}</p>
               <p className="mt-0.5 font-mono text-xl font-semibold leading-tight text-ink">
                 {scan ? formatNumber(scan.totalFiles, lang) : scanning ? "…" : "—"}
@@ -254,13 +244,8 @@ export default function Cleaner() {
             </div>
           </div>
         </div>
-        <div className="card relative overflow-hidden px-4 py-4 animate-fade-up stagger-3">
-          <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-good/10 blur-2xl" />
-          <div className="flex items-center gap-3.5">
-            <div className="icon-tile h-11 w-11 text-good">
-              <ShieldCheck size={19} />
-            </div>
-            <div className="min-w-0">
+        <div className="card relative overflow-hidden px-4 py-4">          <div className="flex items-center gap-3.5">
+                        <div className="min-w-0">
               <p className="text-[11px] font-medium text-muted">
                 {t("cleaner.lastScan").split("{")[0].replace(/[:\s]+$/, "")}
               </p>
@@ -273,7 +258,7 @@ export default function Cleaner() {
       </div>
 
       {/* Safety note */}
-      <div className="card mt-4 flex items-start gap-3.5 px-5 py-4 animate-fade-up stagger-4">
+      <div className="card mt-4 flex items-start gap-3.5 px-5 py-4">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-good/25 bg-good/10 text-good">
           <ShieldCheck size={18} />
         </div>
@@ -304,7 +289,7 @@ export default function Cleaner() {
 
       {/* Categories */}
       <SectionCard
-        className="mt-4 animate-fade-up stagger-5"
+        className="mt-4"
         icon={<Sparkles size={17} />}
         title={t("cleaner.categories")}
         actions={
@@ -387,9 +372,9 @@ export default function Cleaner() {
                 >
                   <span
                     className={cn(
-                      "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-all",
+                      "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors",
                       isSelected
-                        ? "border-transparent bg-gradient-to-br from-accent to-accent2 text-white shadow-[0_4px_12px_-4px_rgb(var(--c-accent)/0.9)]"
+                        ? "border-transparent bg-accent text-white"
                         : "border-line/90 bg-base/40 text-transparent",
                     )}
                   >
@@ -452,7 +437,7 @@ export default function Cleaner() {
 
       {/* Action bar */}
       {scan && (
-        <div className="card-strong mt-4 flex flex-wrap items-center justify-between gap-3 px-5 py-4 animate-fade-up stagger-6">
+        <div className="card-strong mt-4 flex flex-wrap items-center justify-between gap-3 px-5 py-4">
           <div className="flex items-center gap-2.5 text-[13px]">
             <Info size={15} className="text-accent" />
             <span className="text-muted">

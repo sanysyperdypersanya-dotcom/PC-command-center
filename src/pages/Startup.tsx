@@ -131,33 +131,24 @@ export default function Startup() {
       />
 
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
-        <div className="card flex items-center gap-3.5 px-4 py-3.5 animate-fade-up stagger-1">
-          <div className="icon-tile text-good">
-            <Rocket size={17} />
-          </div>
-          <div>
+        <div className="card flex items-center gap-3.5 px-4 py-3.5">
+                    <div>
             <p className="text-[11px] font-medium text-muted">{t("startup.enabledTab")}</p>
             <p className="mt-0.5 font-mono text-xl font-semibold leading-none text-ink">
               {entries ? enabled.length : "—"}
             </p>
           </div>
         </div>
-        <div className="card flex items-center gap-3.5 px-4 py-3.5 animate-fade-up stagger-2">
-          <div className="icon-tile text-faint">
-            <Power size={17} />
-          </div>
-          <div>
+        <div className="card flex items-center gap-3.5 px-4 py-3.5">
+                    <div>
             <p className="text-[11px] font-medium text-muted">{t("startup.disabledTab")}</p>
             <p className="mt-0.5 font-mono text-xl font-semibold leading-none text-ink">
               {entries ? disabled.length : "—"}
             </p>
           </div>
         </div>
-        <div className="card flex items-center gap-3.5 px-4 py-3.5 animate-fade-up stagger-3">
-          <div className="icon-tile text-accent2">
-            <ShieldCheck size={17} />
-          </div>
-          <div>
+        <div className="card flex items-center gap-3.5 px-4 py-3.5">
+                    <div>
             <p className="text-[11px] font-medium text-muted">{t("startup.scopeSystem")}</p>
             <p className="mt-0.5 font-mono text-xl font-semibold leading-none text-ink">
               {entries ? systemCount : "—"}
@@ -166,7 +157,7 @@ export default function Startup() {
         </div>
       </div>
 
-      <div className="card mb-4 flex items-start gap-3.5 px-5 py-4 animate-fade-up stagger-4">
+      <div className="card mb-4 flex items-start gap-3.5 px-5 py-4">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent">
           <Info size={18} />
         </div>
@@ -176,7 +167,7 @@ export default function Startup() {
         </div>
       </div>
 
-      <div className="card overflow-hidden animate-fade-up stagger-5">
+      <div className="card overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 pb-4 pt-4 sm:px-5">
           <Segmented<TabKey>
             value={tab}

@@ -16,8 +16,6 @@
   --c-good: 52 211 153;
   --c-warn: 251 191 36;
   --c-bad: 248 113 113;
-  --glow-a: 88 132 255;
-  --glow-b: 160 108 255;
   --card-bg: rgb(12 15 25 / 0.78);
   --card-bg-strong: rgb(14 18 30 / 0.92);
   --shadow-card: 0 18px 50px -24px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgb(255 255 255 / 0.04);
@@ -40,8 +38,6 @@
   --c-good: 74 222 128;
   --c-warn: 251 191 36;
   --c-bad: 251 113 133;
-  --glow-a: 176 108 255;
-  --glow-b: 255 108 181;
   --card-bg: rgb(17 12 32 / 0.78);
   --card-bg-strong: rgb(21 15 38 / 0.92);
   --shadow-card: 0 18px 50px -24px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgb(255 255 255 / 0.05);
@@ -64,8 +60,6 @@
   --c-good: 52 211 153;
   --c-warn: 251 191 36;
   --c-bad: 251 113 133;
-  --glow-a: 45 212 191;
-  --glow-b: 96 165 250;
   --card-bg: rgb(10 21 21 / 0.78);
   --card-bg-strong: rgb(12 25 25 / 0.92);
   --shadow-card: 0 18px 50px -24px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgb(255 255 255 / 0.04);
@@ -88,8 +82,6 @@
   --c-good: 5 150 105;
   --c-warn: 217 119 6;
   --c-bad: 220 38 38;
-  --glow-a: 147 197 253;
-  --glow-b: 196 181 253;
   --card-bg: rgb(255 255 255 / 0.9);
   --card-bg-strong: rgb(255 255 255 / 0.98);
   --shadow-card: 0 16px 40px -26px rgba(15, 23, 42, 0.28), 0 1px 2px rgba(15, 23, 42, 0.05);
@@ -194,7 +186,7 @@ input[type="number"] {
   }
 
   .card-interactive {
-    @apply transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40;
+    @apply transition-colors duration-200 hover:border-accent/40;
   }
 
   .input {
@@ -207,7 +199,7 @@ input[type="number"] {
   }
 
   .label {
-    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-faint;
+    @apply text-[11px] font-medium text-faint;
   }
 
   .chip {
@@ -224,13 +216,6 @@ input[type="number"] {
 
   .divider {
     @apply h-px w-full bg-line/60;
-  }
-
-  .text-gradient {
-    background: linear-gradient(120deg, rgb(var(--c-ink)), rgb(var(--c-accent)), rgb(var(--c-accent2)));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
   }
 
   .skeleton {
@@ -259,43 +244,14 @@ input[type="number"] {
     overflow-wrap: anywhere;
     word-break: break-word;
   }
-
-  .stagger-1 {
-    animation-delay: 40ms;
-  }
-  .stagger-2 {
-    animation-delay: 80ms;
-  }
-  .stagger-3 {
-    animation-delay: 120ms;
-  }
-  .stagger-4 {
-    animation-delay: 160ms;
-  }
-  .stagger-5 {
-    animation-delay: 200ms;
-  }
-  .stagger-6 {
-    animation-delay: 240ms;
-  }
-  .stagger-7 {
-    animation-delay: 280ms;
-  }
-  .stagger-8 {
-    animation-delay: 320ms;
-  }
 }
 
 .app-backdrop {
   background-color: rgb(var(--c-base));
   background-image:
-    radial-gradient(1100px 620px at 8% -8%, rgb(var(--glow-a) / 0.16), transparent 62%),
-    radial-gradient(900px 560px at 100% 0%, rgb(var(--glow-b) / 0.12), transparent 60%),
-    radial-gradient(800px 700px at 55% 115%, rgb(var(--glow-a) / 0.07), transparent 65%),
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: auto, auto, auto, 44px 44px, 44px 44px;
-  transition: background-color 0.35s ease;
+  background-size: auto, 44px 44px;
 }
 
 .titlebar {

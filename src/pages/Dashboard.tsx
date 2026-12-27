@@ -188,9 +188,7 @@ export default function Dashboard() {
         title={t("dash.title")}
         subtitle={t("dash.subtitle")}
         meta={
-          <Badge tone="good" icon={<span className="relative flex h-1.5 w-1.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-good opacity-70" /><span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-good" /></span>}>
-            {t("dash.live")}
-          </Badge>
+          <span className="inline-flex items-center gap-1.5 text-xs text-muted"><span className="h-1.5 w-1.5 rounded-full bg-good" />{t("dash.live")}</span>
         }
         actions={
           <>
@@ -208,14 +206,9 @@ export default function Dashboard() {
       {/* KPI row */}
       <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]">
         {/* CPU */}
-        <section className="card card-interactive relative overflow-hidden p-5 animate-fade-up stagger-1">
-          <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-accent/10 blur-2xl" />
-          <div className="flex items-start justify-between gap-2">
+        <section className="card card-interactive relative overflow-hidden p-5">          <div className="flex items-start justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2.5">
-              <div className="icon-tile">
-                <Cpu size={17} />
-              </div>
-              <div className="min-w-0">
+                            <div className="min-w-0">
                 <p className="text-[13px] font-semibold text-ink">{t("dash.cpu")}</p>
                 <p className="truncate text-[11px] text-muted" title={cpu.brand}>
                   {cpu.brand}
@@ -224,31 +217,31 @@ export default function Dashboard() {
             </div>
           </div>
           <div className="mt-4 flex justify-center">
-            <GaugeRing value={cpu.usagePercent} size={142} from={palette.accent} to={palette.accent2}>
+            <GaugeRing value={cpu.usagePercent} size={142} color={palette.accent}>
               <span className="text-[30px] font-semibold leading-none tracking-tight text-ink tabular-nums">
                 {Math.round(cpu.usagePercent)}
                 <span className="ml-0.5 text-sm font-medium text-muted">%</span>
               </span>
-              <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-faint">
+              <span className="mt-1 text-[10px] font-medium text-faint">
                 CPU
               </span>
             </GaugeRing>
           </div>
           <div className="mt-4 grid grid-cols-3 gap-2 border-t border-line/50 pt-3 text-center">
             <div>
-              <p className="text-[10px] uppercase tracking-wider text-faint">{t("dash.freq")}</p>
+              <p className="text-[10px] text-faint">{t("dash.freq")}</p>
               <p className="mt-0.5 truncate font-mono text-xs text-ink">
                 {formatMHz(cpu.frequencyMhz)}
               </p>
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-wider text-faint">{t("dash.temp")}</p>
+              <p className="text-[10px] text-faint">{t("dash.temp")}</p>
               <p className="mt-0.5 truncate font-mono text-xs text-ink">
                 {cpuTemp !== null ? `${Math.round(cpuTemp)}°C` : "—"}
               </p>
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-wider text-faint">
+              <p className="text-[10px] text-faint">
                 {t("dash.seriesCpu")}
               </p>
               <p className="mt-0.5 truncate font-mono text-xs text-ink">
@@ -259,14 +252,9 @@ export default function Dashboard() {
         </section>
 
         {/* RAM */}
-        <section className="card card-interactive relative overflow-hidden p-5 animate-fade-up stagger-2">
-          <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-accent2/10 blur-2xl" />
-          <div className="flex items-start justify-between gap-2">
+        <section className="card card-interactive relative overflow-hidden p-5">          <div className="flex items-start justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2.5">
-              <div className="icon-tile text-accent2">
-                <MemoryStick size={17} />
-              </div>
-              <div className="min-w-0">
+                            <div className="min-w-0">
                 <p className="text-[13px] font-semibold text-ink">{t("dash.ram")}</p>
                 <p className="truncate text-[11px] text-muted">
                   {t("dash.usedOf", {
@@ -278,25 +266,25 @@ export default function Dashboard() {
             </div>
           </div>
           <div className="mt-4 flex justify-center">
-            <GaugeRing value={memory.usagePercent} size={142} from={palette.accent2} to={palette.accent}>
+            <GaugeRing value={memory.usagePercent} size={142} color={palette.accent2}>
               <span className="text-[30px] font-semibold leading-none tracking-tight text-ink tabular-nums">
                 {Math.round(memory.usagePercent)}
                 <span className="ml-0.5 text-sm font-medium text-muted">%</span>
               </span>
-              <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-faint">
+              <span className="mt-1 text-[10px] font-semibold text-faint">
                 RAM
               </span>
             </GaugeRing>
           </div>
           <div className="mt-4 grid grid-cols-3 gap-2 border-t border-line/50 pt-3 text-center">
             <div>
-              <p className="text-[10px] uppercase tracking-wider text-faint">{t("common.total")}</p>
+              <p className="text-[10px] text-faint">{t("common.total")}</p>
               <p className="mt-0.5 truncate font-mono text-xs text-ink">
                 {formatBytes(memory.totalBytes)}
               </p>
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-wider text-faint">
+              <p className="text-[10px] text-faint">
                 {t("dash.seriesRam")}
               </p>
               <p className="mt-0.5 truncate font-mono text-xs text-ink">
@@ -304,7 +292,7 @@ export default function Dashboard() {
               </p>
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-wider text-faint">
+              <p className="text-[10px] text-faint">
                 {t("dash.swap")}
               </p>
               <p className="mt-0.5 truncate font-mono text-xs text-ink">
@@ -315,14 +303,9 @@ export default function Dashboard() {
         </section>
 
         {/* GPU */}
-        <section className="card card-interactive relative overflow-hidden p-5 animate-fade-up stagger-3">
-          <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-good/10 blur-2xl" />
-          <div className="flex items-start justify-between gap-2">
+        <section className="card card-interactive relative overflow-hidden p-5">          <div className="flex items-start justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2.5">
-              <div className="icon-tile text-good">
-                <Zap size={17} />
-              </div>
-              <div className="min-w-0">
+                            <div className="min-w-0">
                 <p className="text-[13px] font-semibold text-ink">{t("dash.gpu")}</p>
                 <p
                   className="truncate text-[11px] text-muted"
@@ -340,14 +323,14 @@ export default function Dashboard() {
             )}
           </div>
           <div className="mt-4 flex justify-center">
-            <GaugeRing value={gpuValue} size={142} from={palette.good} to={palette.accent} stroke={10}>
+            <GaugeRing value={gpuValue} size={142} color={palette.good} stroke={10}>
               {hasGpu && gpuValue !== null ? (
                 <>
                   <span className="text-[30px] font-semibold leading-none tracking-tight text-ink tabular-nums">
                     {Math.round(gpuValue)}
                     <span className="ml-0.5 text-sm font-medium text-muted">%</span>
                   </span>
-                  <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-faint">
+                  <span className="mt-1 text-[10px] font-semibold text-faint">
                     GPU
                   </span>
                 </>
@@ -364,7 +347,7 @@ export default function Dashboard() {
           {hasGpu && primaryGpu ? (
             <div className="mt-4 grid grid-cols-3 gap-2 border-t border-line/50 pt-3 text-center">
               <div>
-                <p className="text-[10px] uppercase tracking-wider text-faint">
+                <p className="text-[10px] text-faint">
                   {t("dash.vram")}
                 </p>
                 <p className="mt-0.5 truncate font-mono text-xs text-ink">
@@ -372,7 +355,7 @@ export default function Dashboard() {
                 </p>
               </div>
               <div>
-                <p className="text-[10px] uppercase tracking-wider text-faint">
+                <p className="text-[10px] text-faint">
                   {t("common.total")}
                 </p>
                 <p className="mt-0.5 truncate font-mono text-xs text-ink">
@@ -380,7 +363,7 @@ export default function Dashboard() {
                 </p>
               </div>
               <div>
-                <p className="text-[10px] uppercase tracking-wider text-faint">Power</p>
+                <p className="text-[10px] text-faint">Power</p>
                 <p className="mt-0.5 truncate font-mono text-xs text-ink">
                   {primaryGpu.powerWatts !== null
                     ? `${Math.round(primaryGpu.powerWatts)} W`
@@ -396,19 +379,14 @@ export default function Dashboard() {
         </section>
 
         {/* System */}
-        <section className="card card-interactive relative overflow-hidden p-5 animate-fade-up stagger-4">
-          <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-accent/10 blur-2xl" />
-          <div className="flex items-center gap-2.5">
-            <div className="icon-tile">
-              <Monitor size={17} />
-            </div>
-            <div className="min-w-0">
+        <section className="card card-interactive relative overflow-hidden p-5">          <div className="flex items-center gap-2.5">
+                        <div className="min-w-0">
               <p className="text-[13px] font-semibold text-ink">{t("dash.system")}</p>
               <p className="truncate text-[11px] text-muted">{system.hostname}</p>
             </div>
           </div>
           <div className="mt-4">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-faint">
+            <p className="text-[10px] font-semibold text-faint">
               {t("dash.uptime")}
             </p>
             <p className="mt-1 text-[26px] font-semibold leading-tight tracking-tight text-ink tabular-nums">
@@ -468,7 +446,7 @@ export default function Dashboard() {
       {/* Charts row */}
       <div className="mt-4 grid gap-4 xl:grid-cols-12">
         <SectionCard
-          className="animate-fade-up stagger-5 xl:col-span-8"
+          className=" xl:col-span-8"
           icon={<Activity size={17} />}
           title={t("dash.performance")}
           subtitle={t("dash.performanceSubtitle", { seconds: Math.min(history.length, 90) || 90 })}
@@ -482,7 +460,7 @@ export default function Dashboard() {
                   onClick={() => toggleSeries(series.key)}
                   title={series.disabled ? t("dash.gpuUnavailable") : undefined}
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition-all",
+                    "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition-colors",
                     visible[series.key] && !series.disabled
                       ? "border-line/80 bg-elevated/70 text-ink"
                       : "border-transparent bg-transparent text-faint opacity-60 hover:opacity-90",
@@ -516,7 +494,7 @@ export default function Dashboard() {
         </SectionCard>
 
         <SectionCard
-          className="animate-fade-up stagger-6 xl:col-span-4"
+          className=" xl:col-span-4"
           icon={<Globe size={17} />}
           title={t("dash.network")}
           subtitle={t("dash.networkSubtitle")}
@@ -574,7 +552,7 @@ export default function Dashboard() {
       {/* Disks + processes */}
       <div className="mt-4 grid gap-4 xl:grid-cols-12">
         <SectionCard
-          className="animate-fade-up stagger-7 xl:col-span-7"
+          className=" xl:col-span-7"
           icon={<HardDrive size={17} />}
           title={t("dash.disks")}
           subtitle={t("dash.disksSubtitle")}
@@ -650,7 +628,7 @@ export default function Dashboard() {
         </SectionCard>
 
         <SectionCard
-          className="animate-fade-up stagger-8 xl:col-span-5"
+          className=" xl:col-span-5"
           icon={<ListTree size={17} />}
           title={t("dash.topProcesses")}
           subtitle={t("dash.topProcessesSubtitle")}

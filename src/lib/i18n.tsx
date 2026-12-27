@@ -50,8 +50,9 @@ export const uk = {
   "common.minutes": "хв",
 
   "dash.title": "Панель огляду",
-  "dash.subtitle": "Живий стан вашого комп'ютера — від операційної системи до ядра",
-  "dash.live": "Моніторинг наживо",
+  "dash.subtitle": "Процесор, пам'ять, GPU, диски й мережа — наживо",
+  "brand.subtitle": "Системний монітор",
+  "dash.live": "Наживо",
   "dash.updatedNow": "щойно",
   "dash.updatedAgo": "{seconds} с тому",
   "dash.cpu": "Процесор",
@@ -495,8 +496,9 @@ const en: Record<TranslationKey, string> = {
   "common.minutes": "min",
 
   "dash.title": "Dashboard",
-  "dash.subtitle": "Live state of your computer — from the operating system down to the kernel",
-  "dash.live": "Live monitoring",
+  "dash.subtitle": "CPU, memory, GPU, drives and network — live",
+  "brand.subtitle": "System monitor",
+  "dash.live": "Live",
   "dash.updatedNow": "just now",
   "dash.updatedAgo": "{seconds}s ago",
   "dash.cpu": "Processor",

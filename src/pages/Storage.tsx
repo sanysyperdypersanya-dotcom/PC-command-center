@@ -203,7 +203,7 @@ export default function Storage() {
         icon={<HardDrive size={17} />}
         title={t("storage.disksSection")}
         subtitle={t("storage.rootHint")}
-        className="animate-fade-up stagger-1"
+       
       >
         {!disks ? (
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -231,7 +231,7 @@ export default function Storage() {
                 <div
                   key={disk.mountPoint}
                   className={cn(
-                    "rounded-2xl border bg-base/30 p-4 transition-all duration-200",
+                    "rounded-2xl border bg-base/30 p-4 transition-colors duration-150",
                     selected
                       ? "border-accent/50 bg-accent/[0.06] shadow-[0_0_0_3px_rgb(var(--c-accent)/0.10)]"
                       : "border-line/60 hover:border-accent/30",
@@ -304,7 +304,7 @@ export default function Storage() {
 
       {/* Scanner */}
       <SectionCard
-        className="mt-4 animate-fade-up stagger-2"
+        className="mt-4"
         icon={<FileSearch size={17} />}
         title={t("storage.scannerSection")}
         subtitle={t("storage.scannerSubtitle")}
@@ -410,7 +410,7 @@ export default function Storage() {
             </div>
             <div className="mt-3 grid grid-cols-2 gap-3">
               <div className="rounded-xl border border-line/60 bg-base/40 px-3.5 py-2.5">
-                <p className="text-[10px] uppercase tracking-wider text-faint">
+                <p className="text-[10px] text-faint">
                   {t("storage.scanned")}
                 </p>
                 <p className="mt-0.5 font-mono text-lg font-semibold leading-tight text-ink">
@@ -418,7 +418,7 @@ export default function Storage() {
                 </p>
               </div>
               <div className="rounded-xl border border-line/60 bg-base/40 px-3.5 py-2.5">
-                <p className="text-[10px] uppercase tracking-wider text-faint">
+                <p className="text-[10px] text-faint">
                   {t("storage.matched")}
                 </p>
                 <p className="mt-0.5 font-mono text-lg font-semibold leading-tight text-ink">
@@ -427,7 +427,7 @@ export default function Storage() {
               </div>
             </div>
             <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-elevated">
-              <div className="h-full w-1/3 animate-pulse-soft rounded-full bg-gradient-to-r from-accent to-accent2" />
+              <div className="h-full w-1/3 animate-pulse rounded-full bg-accent/70" />
             </div>
             <p className="mt-2.5 flex items-center gap-1.5 text-[11px] text-faint">
               <span className="shrink-0">{t("storage.currentPath")}:</span>
@@ -448,7 +448,7 @@ export default function Storage() {
 
       {/* Results */}
       <SectionCard
-        className="mt-4 animate-fade-up stagger-3"
+        className="mt-4"
         icon={<FileText size={17} />}
         title={t("storage.resultsTitle")}
         subtitle={
@@ -494,7 +494,7 @@ export default function Storage() {
           <div className="scroll-area max-h-[560px] overflow-auto">
             <table className="w-full min-w-[820px] border-collapse text-left text-[13px]">
               <thead className="sticky top-0 z-10 bg-[color:var(--card-bg-strong)] backdrop-blur-xl">
-                <tr className="border-b border-line/60 text-[10px] font-semibold uppercase tracking-[0.12em] text-faint">
+                <tr className="border-b border-line/60 text-[11px] font-medium text-faint">
                   <th className="px-5 py-3 font-semibold">{t("storage.colName")}</th>
                   <th className="w-[110px] px-4 py-3 font-semibold">{t("storage.colSize")}</th>
                   <th className="w-[150px] px-4 py-3 font-semibold">{t("storage.colModified")}</th>

@@ -69,24 +69,22 @@ export function Sidebar({
   return (
     <aside className="sidebar-surface flex w-[236px] shrink-0 flex-col border-r border-line/60 xl:w-[252px]">
       <div className="flex items-center gap-3 px-5 pb-4 pt-5">
-        <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-accent via-accent to-accent2 text-white shadow-[0_14px_34px_-12px_rgb(var(--c-accent)/0.95)]">
-          <Cpu size={22} strokeWidth={2.2} />
-          <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-surface bg-good" />
+        <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line/70 bg-elevated text-accent">
+          <Cpu size={20} strokeWidth={1.8} />
+          <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface bg-good" />
         </div>
         <div className="min-w-0">
-          <p className="truncate text-[15px] font-semibold leading-tight tracking-tight text-ink">
+          <p className="truncate text-[14px] font-medium leading-tight text-ink">
             PC Command Center
           </p>
-          <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-faint">
-            Windows 11 · Control Deck
-          </p>
+          <p className="mt-0.5 text-[11px] text-faint">{t("brand.subtitle")}</p>
         </div>
       </div>
 
       <nav className="scroll-area min-h-0 flex-1 space-y-5 overflow-y-auto px-3 pb-4 pt-2">
         {NAV_GROUPS.map((group) => (
           <div key={group.titleKey}>
-            <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-faint">
+            <p className="mb-2 px-3 text-[11px] font-medium text-faint">
               {t(group.titleKey)}
             </p>
             <div className="space-y-1">
@@ -102,18 +100,18 @@ export function Sidebar({
                     onClick={() => onNavigate(item.page)}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "group relative flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-[13px] font-medium transition-all duration-200",
+                      "group relative flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-[13px] font-medium transition-colors duration-150",
                       active
-                        ? "border-accent/25 bg-gradient-to-r from-accent/20 via-accent/[0.07] to-transparent text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.05)]"
+                        ? "border-line/70 bg-elevated/80 text-ink"
                         : "border-transparent text-muted hover:bg-elevated/60 hover:text-ink",
                     )}
                   >
                     {active && (
-                      <span className="absolute -left-px top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-full bg-gradient-to-b from-accent to-accent2 shadow-[0_0_12px_rgb(var(--c-accent)/0.9)]" />
+                      <span className="absolute -left-px top-1/2 h-5 w-[2px] -translate-y-1/2 rounded-full bg-accent" />
                     )}
                     <Icon
                       size={18}
-                      strokeWidth={active ? 2.2 : 1.9}
+                      strokeWidth={1.8}
                       className={cn(
                         "shrink-0 transition-colors",
                         active ? "text-accent" : "text-faint group-hover:text-ink",
@@ -145,11 +143,8 @@ export function Sidebar({
           {snapshot ? (
             <>
               <div className="flex items-center gap-2">
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-good opacity-60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-good" />
-                </span>
-                <span className="truncate text-[13px] font-semibold text-ink">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-good" />
+                <span className="truncate text-[13px] font-medium text-ink">
                   {snapshot.system.hostname}
                 </span>
               </div>

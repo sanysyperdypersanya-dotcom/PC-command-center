@@ -68,7 +68,7 @@ function SortableHeader({
         type="button"
         onClick={() => onSort(sortKey)}
         className={cn(
-          "inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors hover:text-ink",
+          "inline-flex items-center gap-1 text-[11px] font-medium text-faint transition-colors hover:text-ink",
           active ? "text-accent" : "text-faint",
         )}
       >
@@ -279,33 +279,24 @@ export default function Processes() {
 
       {/* Stats */}
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
-        <div className="card flex items-center gap-3.5 px-4 py-3.5 animate-fade-up stagger-1">
-          <div className="icon-tile">
-            <ListTree size={17} />
-          </div>
-          <div className="min-w-0">
+        <div className="card flex items-center gap-3.5 px-4 py-3.5">
+                    <div className="min-w-0">
             <p className="text-[11px] font-medium text-muted">{t("proc.total")}</p>
             <p className="mt-0.5 font-mono text-xl font-semibold leading-none text-ink">
               {processes ? formatNumber(stats.count, lang) : "—"}
             </p>
           </div>
         </div>
-        <div className="card flex items-center gap-3.5 px-4 py-3.5 animate-fade-up stagger-2">
-          <div className="icon-tile text-accent2">
-            <MemoryStick size={17} />
-          </div>
-          <div className="min-w-0">
+        <div className="card flex items-center gap-3.5 px-4 py-3.5">
+                    <div className="min-w-0">
             <p className="text-[11px] font-medium text-muted">{t("proc.totalMemory")}</p>
             <p className="mt-0.5 font-mono text-xl font-semibold leading-none text-ink">
               {processes ? formatBytes(stats.memory) : "—"}
             </p>
           </div>
         </div>
-        <div className="card flex items-center gap-3.5 px-4 py-3.5 animate-fade-up stagger-3">
-          <div className="icon-tile text-good">
-            <Cpu size={17} />
-          </div>
-          <div className="min-w-0">
+        <div className="card flex items-center gap-3.5 px-4 py-3.5">
+                    <div className="min-w-0">
             <p className="text-[11px] font-medium text-muted">{t("proc.totalCpu")}</p>
             <p className="mt-0.5 font-mono text-xl font-semibold leading-none text-ink">
               {processes ? `${stats.cpu.toFixed(1)}%` : "—"}
@@ -314,7 +305,7 @@ export default function Processes() {
         </div>
       </div>
 
-      <div className="card overflow-hidden animate-fade-up stagger-4">
+      <div className="card overflow-hidden">
         {/* Toolbar */}
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 pb-4 pt-4 sm:px-5">
           <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2.5">
@@ -440,7 +431,7 @@ export default function Processes() {
                     onSort={handleSort}
                     className="w-[150px]"
                   />
-                  <th className="w-[92px] px-4 py-3 text-right text-[10px] font-semibold uppercase tracking-[0.12em] text-faint">
+                  <th className="w-[92px] px-4 py-3 text-right text-[11px] font-medium text-faint">
                     {t("proc.colActions")}
                   </th>
                 </tr>

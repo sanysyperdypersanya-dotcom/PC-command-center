@@ -55,7 +55,7 @@ export function TitleBar({ pageTitle }: { pageTitle: string }) {
       >
         <div
           data-tauri-drag-region
-          className="flex h-5 w-5 items-center justify-center rounded-md bg-gradient-to-br from-accent to-accent2 text-white shadow-[0_4px_12px_-4px_rgb(var(--c-accent))]"
+          className="flex h-5 w-5 items-center justify-center rounded-md bg-accent text-white"
         >
           <Cpu size={12} strokeWidth={2.4} />
         </div>

@@ -29,7 +29,7 @@ function BrowserFallback() {
   return (
     <div className="app-backdrop flex h-screen w-screen items-center justify-center p-8">
       <div className="card-strong w-full max-w-lg p-8 text-center animate-scale-in">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-accent2 text-white shadow-glow">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-accent text-white">
           <Cpu size={30} />
         </div>
         <h1 className="mt-5 text-xl font-semibold text-ink">{t("app.browserTitle")}</h1>
@@ -44,7 +44,7 @@ function Splash() {
   return (
     <div className="app-backdrop flex h-screen w-screen items-center justify-center">
       <div className="card-strong flex w-[360px] max-w-[calc(100vw-2rem)] flex-col items-center gap-4 px-8 py-10 text-center animate-scale-in">
-        <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-accent2 text-white shadow-glow">
+        <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-accent text-white">
           <Cpu size={30} />
         </div>
         <div>
@@ -52,7 +52,7 @@ function Splash() {
           <p className="mt-1 text-xs text-muted">{t("app.loadingSubtitle")}</p>
         </div>
         <div className="h-1 w-40 overflow-hidden rounded-full bg-elevated">
-          <div className="h-full w-1/2 animate-pulse-soft rounded-full bg-gradient-to-r from-accent to-accent2" />
+          <div className="h-full w-1/2 rounded-full bg-accent/50" />
         </div>
       </div>
     </div>

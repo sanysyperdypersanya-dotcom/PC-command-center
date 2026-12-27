@@ -26,12 +26,11 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const buttonVariants: Record<ButtonVariant, string> = {
   primary:
-    "border border-transparent bg-gradient-to-br from-accent to-accent2 text-white shadow-[0_12px_30px_-14px_rgb(var(--c-accent)/0.9)] hover:brightness-110 active:brightness-95",
+    "border border-accent/60 bg-accent text-white hover:bg-accent/90 active:bg-accent/80",
   secondary:
     "border border-line/80 bg-elevated/70 text-ink hover:border-accent/40 hover:bg-elevated",
   ghost: "border border-transparent text-muted hover:bg-elevated/70 hover:text-ink",
-  danger:
-    "border border-transparent bg-bad text-white shadow-[0_12px_30px_-14px_rgb(var(--c-bad)/0.8)] hover:brightness-110 active:brightness-95",
+  danger: "border border-bad/60 bg-bad text-white hover:bg-bad/90 active:bg-bad/80",
   subtle: "border border-accent/25 bg-accent/10 text-accent hover:bg-accent/15",
 };
 
@@ -57,7 +56,7 @@ export function Button({
       type={type}
       disabled={disabled || loading}
       className={cn(
-        "inline-flex select-none items-center justify-center font-medium transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:brightness-100",
+        "inline-flex select-none items-center justify-center font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-45",
         buttonVariants[variant],
         buttonSizes[size],
         className,
@@ -97,7 +96,7 @@ export function IconButton({
       aria-label={label}
       title={label}
       className={cn(
-        "inline-flex items-center justify-center rounded-lg border border-transparent text-muted transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-40",
+        "inline-flex items-center justify-center rounded-lg border border-transparent text-muted transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-40",
         size === "sm" ? "h-8 w-8" : "h-9 w-9",
         tone === "default" && "hover:bg-elevated hover:text-ink",
         tone === "accent" && "hover:bg-accent/15 hover:text-accent",
@@ -223,10 +222,8 @@ export function Switch({
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={cn(
-        "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-40",
-        checked
-          ? "border-transparent bg-gradient-to-r from-accent to-accent2 shadow-[0_6px_18px_-8px_rgb(var(--c-accent)/0.9)]"
-          : "border-line/80 bg-elevated",
+        "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-40",
+        checked ? "border-transparent bg-accent" : "border-line/80 bg-elevated",
       )}
     >
       <span
@@ -275,7 +272,7 @@ export function Segmented<T extends string | number>({
             type="button"
             onClick={() => onChange(option.value)}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-lg border font-medium transition-all duration-200",
+              "inline-flex items-center gap-1.5 rounded-lg border font-medium transition-colors duration-150",
               size === "sm" ? "px-2.5 py-1 text-xs" : "px-3.5 py-1.5 text-sm",
               active
                 ? "border-accent/35 bg-accent/15 text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]"
@@ -308,23 +305,16 @@ export function PageHeader({
 }) {
   return (
     <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
-      <div className="flex min-w-0 items-start gap-4">
-        {icon && (
-          <div className="relative mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-accent/25 bg-gradient-to-br from-accent/20 via-accent/5 to-accent2/15 text-accent shadow-[0_14px_36px_-18px_rgb(var(--c-accent)/0.9)]">
-            {icon}
-          </div>
-        )}
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-[26px] font-semibold leading-tight tracking-tight text-ink">
-              {title}
-            </h1>
-            {meta}
-          </div>
-          {subtitle && (
-            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted">{subtitle}</p>
-          )}
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h1 className="text-[24px] font-medium leading-tight text-ink">
+            {title}
+          </h1>
+          {meta}
         </div>
+        {subtitle && (
+          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted">{subtitle}</p>
+        )}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
@@ -501,12 +491,9 @@ export function SectionCard({
     <section className={cn("card overflow-hidden", className)} {...rest}>
       {(title || actions) && (
         <header className="flex flex-wrap items-center justify-between gap-3 px-5 pb-2 pt-5">
-          <div className="flex min-w-0 items-center gap-3">
-            {icon && <div className="icon-tile">{icon}</div>}
-            <div className="min-w-0">
-              {title && <h2 className="text-[15px] font-semibold text-ink">{title}</h2>}
-              {subtitle && <p className="mt-0.5 text-xs text-muted">{subtitle}</p>}
-            </div>
+          <div className="min-w-0">
+            {title && <h2 className="text-[15px] font-medium text-ink">{title}</h2>}
+            {subtitle && <p className="mt-0.5 text-xs text-muted">{subtitle}</p>}
           </div>
           {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
         </header>

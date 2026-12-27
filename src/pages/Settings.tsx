@@ -60,8 +60,7 @@ function SwitchRow({
       )}
     >
       <div className="flex min-w-0 items-start gap-3.5">
-        <div className="icon-tile mt-0.5">{icon}</div>
-        <div className="min-w-0">
+                <div className="min-w-0">
           <p className="text-[13px] font-semibold text-ink">{title}</p>
           <p className="mt-1 text-xs leading-relaxed text-muted break-anywhere">{hint}</p>
         </div>
@@ -138,7 +137,7 @@ export default function Settings() {
         icon={<Palette size={17} />}
         title={t("settings.appearance")}
         subtitle={t("settings.appearanceSubtitle")}
-        className="animate-fade-up stagger-1"
+       
       >
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {THEMES.map((theme) => {
@@ -150,10 +149,10 @@ export default function Settings() {
                 onClick={() => void updateSettings({ theme: theme.id })}
                 aria-pressed={active}
                 className={cn(
-                  "group relative overflow-hidden rounded-2xl border p-3.5 text-left transition-all duration-300",
+                  "group relative overflow-hidden rounded-2xl border p-3.5 text-left transition-colors duration-200",
                   active
                     ? "border-accent/60 bg-accent/[0.07] shadow-[0_0_0_3px_rgb(var(--c-accent)/0.12)]"
-                    : "border-line/70 bg-base/30 hover:-translate-y-0.5 hover:border-accent/35",
+                    : "border-line/70 bg-base/30 hover:border-accent/35",
                 )}
               >
                 {/* Preview thumbnail */}
@@ -163,11 +162,7 @@ export default function Settings() {
                     background: `linear-gradient(135deg, ${theme.preview[0]} 0%, ${theme.preview[1]} 58%, ${theme.preview[0]} 100%)`,
                   }}
                 >
-                  <div
-                    className="absolute -right-6 -top-8 h-24 w-24 rounded-full blur-2xl"
-                    style={{ background: theme.preview[2], opacity: 0.4 }}
-                  />
-                  {/* Mini sidebar */}
+                                    {/* Mini sidebar */}
                   <div className="relative flex h-full w-[22%] flex-col gap-1.5 rounded-lg border border-white/5 bg-black/20 p-1.5">
                     <div
                       className="h-2 w-2 rounded-full"
@@ -241,7 +236,7 @@ export default function Settings() {
           icon={<Languages size={17} />}
           title={t("settings.language")}
           subtitle={t("settings.languageSubtitle")}
-          className="animate-fade-up stagger-2"
+         
         >
           <Segmented<string>
             value={lang}
@@ -262,7 +257,7 @@ export default function Settings() {
           icon={<Gauge size={17} />}
           title={t("settings.monitoring")}
           subtitle={t("settings.monitoringSubtitle")}
-          className="animate-fade-up stagger-3"
+         
         >
           <p className="label mb-2">{t("settings.refreshRate")}</p>
           <Segmented<number>
@@ -282,7 +277,7 @@ export default function Settings() {
         icon={<Monitor size={17} />}
         title={t("settings.system")}
         subtitle={t("settings.systemSubtitle")}
-        className="mt-4 animate-fade-up stagger-4"
+        className="mt-4"
         bodyClassName="p-0 divide-y divide-line/40"
       >
         <SwitchRow
@@ -316,7 +311,7 @@ export default function Settings() {
         icon={<Info size={17} />}
         title={t("settings.about")}
         subtitle={t("settings.aboutSubtitle")}
-        className="mt-4 animate-fade-up stagger-5"
+        className="mt-4"
         actions={
           <Button
             size="sm"

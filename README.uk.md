@@ -16,7 +16,7 @@
 | --- | --- |
 | ![Очищення](docs/screenshots/cleaner.jpg) | ![Інструменти Windows](docs/screenshots/tools.jpg) |
 
-Більше знімків: [Обладнання — накопичувачі, виробник і стан](docs/screenshots/hardware-disks.jpg), [Накопичувачі](docs/screenshots/storage.jpg), [Dashboard англійською, тема Violet](docs/screenshots/dashboard-en.jpg), [Settings англійською](docs/screenshots/settings-en.jpg).
+Більше знімків: [Автозапуск](docs/screenshots/startup.jpg), [Накопичувачі](docs/screenshots/storage.jpg), [Обладнання — накопичувачі, виробник і стан](docs/screenshots/hardware-disks.jpg).
 
 ## Завантаження
 

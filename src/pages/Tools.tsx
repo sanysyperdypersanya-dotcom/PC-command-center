@@ -199,7 +199,7 @@ export default function Tools() {
 
       {/* Category chips */}
       {tools && categories.length > 0 && (
-        <div className="mb-4 flex flex-wrap items-center gap-2 animate-fade-up stagger-1">
+        <div className="mb-4 flex flex-wrap items-center gap-2">
           {["all", ...categories].map((id) => {
             const active = category === id;
             const count = id === "all" ? tools.length : counts.get(id) ?? 0;
@@ -209,7 +209,7 @@ export default function Tools() {
                 type="button"
                 onClick={() => setCategory(id)}
                 className={cn(
-                  "inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-[13px] font-medium transition-all duration-200",
+                  "inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-[13px] font-medium transition-colors duration-150",
                   active
                     ? "border-accent/40 bg-accent/15 text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]"
                     : "border-line/70 bg-[color:var(--card-bg)] text-muted hover:border-accent/30 hover:text-ink",
@@ -233,7 +233,7 @@ export default function Tools() {
       )}
 
       {/* Safe note */}
-      <div className="card mb-4 flex items-start gap-3.5 px-5 py-4 animate-fade-up stagger-2">
+      <div className="card mb-4 flex items-start gap-3.5 px-5 py-4">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-good/25 bg-good/10 text-good">
           <ShieldCheck size={18} />
         </div>
@@ -284,28 +284,12 @@ export default function Tools() {
           {visible.map((tool, index) => {
             const Icon = iconFor(tool.icon);
             const busy = launchingId === tool.id;
-            const delayClass =
-              index % 8 === 0
-                ? "stagger-1"
-                : index % 8 === 1
-                  ? "stagger-2"
-                  : index % 8 === 2
-                    ? "stagger-3"
-                    : index % 8 === 3
-                      ? "stagger-4"
-                      : index % 8 === 4
-                        ? "stagger-5"
-                        : index % 8 === 5
-                          ? "stagger-6"
-                          : index % 8 === 6
-                            ? "stagger-7"
-                            : "stagger-8";
+            
             return (
               <article
                 key={tool.id}
                 className={cn(
-                  "card card-interactive flex flex-col p-4 animate-fade-up",
-                  delayClass,
+                  "card card-interactive flex flex-col p-4",
                   !tool.available && "opacity-70",
                 )}
               >
@@ -314,7 +298,7 @@ export default function Tools() {
                     className={cn(
                       "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border",
                       tool.available
-                        ? "border-accent/25 bg-gradient-to-br from-accent/20 via-accent/5 to-accent2/15 text-accent"
+                        ? "border-accent/30 bg-accent/10 text-accent"
                         : "border-line/70 bg-elevated/60 text-faint",
                     )}
                   >

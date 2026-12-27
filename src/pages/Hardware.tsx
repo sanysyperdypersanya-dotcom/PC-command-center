@@ -74,7 +74,7 @@ function Fact({
 }) {
   return (
     <div className="rounded-xl border border-line/50 bg-base/30 px-3.5 py-3">
-      <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-faint">
+      <div className="flex items-center gap-1.5 text-[11px] font-medium text-faint">
         {icon}
         <span className="truncate">{label}</span>
       </div>
@@ -391,7 +391,7 @@ export default function Hardware() {
         icon={<Monitor size={17} />}
         title={t("hw.osSection")}
         subtitle={`${info.osName} ${info.osVersion}`}
-        className="animate-fade-up stagger-1"
+       
         actions={
           <Badge tone={info.isElevated ? "good" : "neutral"} icon={<ShieldCheck size={11} />}>
             {info.isElevated ? t("dash.admin") : t("dash.userRights")}
@@ -441,7 +441,7 @@ export default function Hardware() {
         icon={<Cpu size={17} />}
         title={t("hw.cpuSection")}
         subtitle={info.cpu.brand}
-        className="mt-4 animate-fade-up stagger-2"
+        className="mt-4"
         actions={
           <Badge tone={cpuTemp !== null ? "accent" : "neutral"} icon={<Thermometer size={11} />}>
             {cpuTemp !== null ? `${Math.round(cpuTemp)}°C` : t("hw.tempUnavailable")}
@@ -450,12 +450,12 @@ export default function Hardware() {
       >
         <div className="grid gap-5 lg:grid-cols-[auto_1fr] lg:items-center">
           <div className="flex items-center justify-center gap-5">
-            <GaugeRing value={cpuUsage} size={150} from={palette.accent} to={palette.accent2}>
+            <GaugeRing value={cpuUsage} size={150} color={palette.accent}>
               <span className="text-[32px] font-semibold leading-none tracking-tight text-ink tabular-nums">
                 {Math.round(cpuUsage)}
                 <span className="ml-0.5 text-sm font-medium text-muted">%</span>
               </span>
-              <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-faint">
+              <span className="mt-1 text-[10px] font-medium text-faint">
                 CPU
               </span>
             </GaugeRing>
@@ -503,16 +503,16 @@ export default function Hardware() {
           used: formatBytes(memory.usedBytes),
           total: formatBytes(memory.totalBytes),
         })}
-        className="mt-4 animate-fade-up stagger-3"
+        className="mt-4"
       >
         <div className="grid gap-5 lg:grid-cols-[auto_1fr] lg:items-center">
           <div className="flex justify-center">
-            <GaugeRing value={memory.usagePercent} size={150} from={palette.accent2} to={palette.accent}>
+            <GaugeRing value={memory.usagePercent} size={150} color={palette.accent2}>
               <span className="text-[32px] font-semibold leading-none tracking-tight text-ink tabular-nums">
                 {Math.round(memory.usagePercent)}
                 <span className="ml-0.5 text-sm font-medium text-muted">%</span>
               </span>
-              <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-faint">
+              <span className="mt-1 text-[10px] font-semibold text-faint">
                 RAM
               </span>
             </GaugeRing>
@@ -541,7 +541,7 @@ export default function Hardware() {
           ) : (
             <div className="overflow-x-auto rounded-xl border border-line/60">
               <table className="w-full min-w-[680px] text-left text-xs">
-                <thead className="bg-elevated/50 text-[10px] uppercase tracking-wider text-faint">
+                <thead className="bg-elevated/50 text-[11px] font-medium text-faint">
                   <tr>
                     <th className="px-3.5 py-2.5 font-semibold">{t("hw.moduleSlot")}</th>
                     <th className="px-3.5 py-2.5 font-semibold">{t("hw.moduleCapacity")}</th>
@@ -587,7 +587,7 @@ export default function Hardware() {
         icon={<Zap size={17} />}
         title={t("hw.gpuSection")}
         subtitle={gpus.length > 0 ? `${gpus.length} × NVIDIA` : t("dash.noGpuShort")}
-        className="mt-4 animate-fade-up stagger-4"
+        className="mt-4"
         actions={
           <Badge tone={gpus.length > 0 ? "good" : "neutral"} icon={<Zap size={11} />}>
             NVML
@@ -616,7 +616,7 @@ export default function Hardware() {
         <SectionCard
           icon={<CircuitBoard size={17} />}
           title={t("hw.boardSection")}
-          className="animate-fade-up stagger-5"
+         
         >
           {info.motherboard ? (
             <div className="space-y-0.5">
@@ -636,7 +636,7 @@ export default function Hardware() {
         <SectionCard
           icon={<Database size={17} />}
           title={t("hw.biosSection")}
-          className="animate-fade-up stagger-6"
+         
         >
           {info.bios ? (
             <div className="space-y-0.5">
@@ -658,7 +658,7 @@ export default function Hardware() {
           icon={<HardDrive size={17} />}
           title={t("dash.disks")}
           subtitle={t("hw.disksSubtitle")}
-          className="animate-fade-up stagger-7"
+         
           bodyClassName="px-5 pb-4 pt-2"
         >
           {info.disks.length === 0 ? (
@@ -736,7 +736,7 @@ export default function Hardware() {
                     {hardware && (
                       <div className="mt-3 grid grid-cols-[minmax(0,0.85fr)_minmax(0,1.55fr)_minmax(0,0.8fr)] gap-x-3 border-t border-line/40 pt-2.5">
                         <div className="min-w-0">
-                          <p className="text-[10px] uppercase tracking-wider text-faint">
+                          <p className="text-[10px] text-faint">
                             {t("hw.manufacturer")}
                           </p>
                           <p
@@ -747,7 +747,7 @@ export default function Hardware() {
                           </p>
                         </div>
                         <div className="min-w-0">
-                          <p className="text-[10px] uppercase tracking-wider text-faint">
+                          <p className="text-[10px] text-faint">
                             {t("hw.diskModel")}
                           </p>
                           <p
@@ -762,7 +762,7 @@ export default function Hardware() {
                           </p>
                         </div>
                         <div className="min-w-0">
-                          <p className="text-[10px] uppercase tracking-wider text-faint">
+                          <p className="text-[10px] text-faint">
                             {t("hw.diskFirmware")}
                           </p>
                           <p
@@ -785,7 +785,7 @@ export default function Hardware() {
           icon={<Globe size={17} />}
           title={t("hw.networkSection")}
           subtitle={`${network.interfaces.length} × interfaces`}
-          className="animate-fade-up stagger-8"
+         
           bodyClassName="px-5 pb-4 pt-2"
         >
           {network.interfaces.length === 0 ? (

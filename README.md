@@ -50,7 +50,7 @@ Ready-to-run builds are published on the **[Releases](https://github.com/sanysyp
 | --- | --- |
 | ![Cleaner](docs/screenshots/cleaner.jpg) | ![Windows Tools](docs/screenshots/tools.jpg) |
 
-More: [Storage](docs/screenshots/storage.jpg) · [Hardware — drive manufacturer & health](docs/screenshots/hardware-disks.jpg) · [Dashboard in English (Violet theme)](docs/screenshots/dashboard-en.jpg) · [Settings in English](docs/screenshots/settings-en.jpg)
+More: [Startup](docs/screenshots/startup.jpg) · [Storage](docs/screenshots/storage.jpg) · [Hardware — drive manufacturer & health](docs/screenshots/hardware-disks.jpg)
 
 ## Real data sources
 
