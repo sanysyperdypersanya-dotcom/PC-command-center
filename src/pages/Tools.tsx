@@ -330,7 +330,7 @@ export default function Tools() {
                 </div>
 
                 <p className="mt-3 flex-1 text-xs leading-relaxed text-muted break-anywhere">
-                  {tool.description}
+                  {tOr(`tools.desc.${tool.id}`, tool.description)}
                 </p>
 
                 <div className="mt-4 flex items-center justify-between gap-2 border-t border-line/50 pt-3.5">
